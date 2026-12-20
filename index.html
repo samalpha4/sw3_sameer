@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PortalTab — Cross-Window Physics Handoff</title>
+  <meta
+    name="description"
+    content="Two-window cross-tab physics sandbox built in Pure Vanilla HTML, CSS, and JavaScript using BroadcastChannel API and requestAnimationFrame."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="portal-frame" id="portalFrame">
+    <!-- Subtle Edge Glow Overlays (activated per connected portal edge) -->
+    <div class="edge-glow edge-left" id="glowLeft" aria-hidden="true"></div>
+    <div class="edge-glow edge-right" id="glowRight" aria-hidden="true"></div>
+    <div class="edge-glow edge-top" id="glowTop" aria-hidden="true"></div>
+    <div class="edge-glow edge-bottom" id="glowBottom" aria-hidden="true"></div>
+
+    <!-- Full-Viewport Physics Canvas -->
+    <canvas
+      id="arenaCanvas"
+      class="arena-canvas"
+      aria-label="PortalTab physics arena. Click and drag to aim and flick-launch the ball."
+    ></canvas>
+
+    <!-- Compact Top HUD -->
+    <header class="hud-top">
+      <div class="hud-pill hud-brand">
+        <span class="brand-dot" id="connDot" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <strong class="brand-title">PortalTab</strong>
+          <span class="window-id" id="windowIdBadge">WIN-····</span>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <span class="peer-status" id="peerStatusText">Searching for peer…</span>
+      </div>
+
+      <div class="hud-pill hud-links" id="portalLinksBadge" aria-live="polite">
+        No portal linked
+      </div>
+    </header>
+
+    <!-- Bottom Controls & Telemetry -->
+    <footer class="hud-bottom">
+      <div class="hud-pill hud-hint" id="hintPill">
+        <span id="hintText">Open a 2nd window side-by-side to link a horizontal portal · Drag anywhere to flick-launch</span>
+      </div>
+
+      <div class="hud-actions" role="toolbar" aria-label="Arena controls">
+        <button type="button" class="hud-btn hud-btn-primary" id="openPeerBtn" title="Open a second window side-by-side">
+          + Open 2nd Window
+        </button>
+        <button type="button" class="hud-btn" id="spawnBtn" title="Reset and claim the ball in this window">
+          Spawn Ball
+        </button>
+        <button type="button" class="hud-btn" id="launchBtn" title="Flick the ball with random speed and angle">
+          Launch
+        </button>
+        <button type="button" class="hud-btn" id="gravityBtn" aria-pressed="false" title="Toggle zero-G / gravity mode">
+          Zero-G
+        </button>
+      </div>
+    </footer>
+
+    <!-- Compact Live Telemetry Corner -->
+    <aside class="hud-telemetry" aria-label="Ball telemetry">
+      <span><b id="telSpeed">0</b> px/s</span>
+      <span><b id="telHandoffs">0</b> handoffs</span>
+      <span id="telBounds">0,0</span>
+    </aside>
+  </div>
+
+  <script src="portal-math.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
