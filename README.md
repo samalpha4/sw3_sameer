@@ -11,9 +11,9 @@ A multi-window physics sandbox where a glowing ball seamlessly glides **across s
 
 ## Screenshots & Demo
 
-| Side-by-Side Portal Connected (`WIN-C8EA → WIN-D703`) | Staggered Crossover — Mid-Handoff Ripple (Exact Y-Alignment!) |
+| Side-by-Side Portal Connected (`WIN-C8EA → WIN-D703`) | Mid-Handoff Portal Ripple Across Both Windows (`17 handoffs`) |
 | --- | --- |
-| ![Side-by-Side Portal Handoff](screenshots/portal-side-by-side.jpg) | ![Staggered Portal Mid-Handoff](screenshots/staggered-portal.jpg) |
+| ![Side-by-Side Portal Handoff](screenshots/portal-side-by-side.jpg) | ![Mid-Handoff Portal Ripple](screenshots/portal-crossing.jpg) |
 
 | Heartbeat / Peer Disconnect — Edge Reverted to Solid Wall (`1400 px/s` Trail) |
 | --- |
